@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Updated the theme credits to loltim and Codex. No visual changes.
+
 ## 1.0.0
 
 - Natural White and Pencil Charcoal, eight folder colours, cornflower selections and butter highlights.

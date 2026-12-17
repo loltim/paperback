@@ -29,4 +29,4 @@ Use the optional **Style Settings** plugin to adjust reading width, folder colou
 
 For a single note, add `paperback-dotted`, `paperback-ruled` or `paperback-grid` to its `cssclasses` property. Try `paperback-wide` for tables or `paperback-essay` for longer reads.
 
-[MIT licence](LICENSE) · [Changelog](CHANGELOG.md)
+Made by loltim and Codex · [MIT licence](LICENSE) · [Changelog](CHANGELOG.md)
