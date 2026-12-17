@@ -1,0 +1,70 @@
+/* Keep headings neutral. Use hue to distinguish destinations and annotations. */
+body {
+  --link-color: var(--paperback-vermilion);
+  --link-color-hover: var(--paperback-vermilion);
+  --link-decoration: underline;
+  --link-external-color-hover: var(--paperback-teal);
+  --link-external-color: var(--paperback-teal);
+  --blockquote-border-color: var(--paperback-rule);
+  --blockquote-border-thickness: 2px;
+  --checkbox-color: var(--paperback-leaf);
+  --checkbox-color-hover: var(--paperback-teal);
+  --inline-title-line-height: 1.3;
+  --metadata-property-radius: var(--paperback-radius-control);
+}
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  color: var(--paperback-violet);
+}
+.callout[data-callout="note"] {
+  --callout-color: var(--paperback-note);
+  --callout-title-color: var(--paperback-note-title);
+}
+
+/* Leave CodeMirror's line boxes and editable table scroll layer intact. */
+.markdown-source-view.mod-cm6:not(.is-live-preview) .cm-formatting,
+.markdown-source-view.mod-cm6 .cm-comment:not(.cm-hmd-codeblock) {
+  color: var(--text-muted);
+}
+.markdown-source-view.mod-cm6 .cm-line :is(.cm-hmd-codeblock.cm-keyword,.cm-inline-code) {
+  color: var(--paperback-violet);
+}
+.markdown-source-view.mod-cm6 .cm-line .cm-hmd-codeblock.cm-string {
+  color: var(--paperback-teal);
+}
+:is(.markdown-preview-view,.markdown-source-view) .collapse-indicator:hover {
+  color: var(--text-accent);
+}
+.markdown-rendered :is(ul, ol) :is(ul, ol) { margin-block: 0; }
+.markdown-rendered .table-wrapper { overflow-x: auto; }
+.markdown-rendered .image-embed img:not([width]) { max-width: 100%; height: auto; }
+.markdown-rendered :is(figcaption, .footnotes, .callout-content) { overflow-wrap: anywhere; }
+.markdown-rendered .math-block { max-width: 100%; overflow-x: auto; }
+.workspace-leaf-content:is([data-type="outline"],[data-type="backlink"]) .tree-item-self {
+  border-radius: var(--nav-item-radius);
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
+  color: var(--text-normal);
+  background: var(--background-modifier-active-hover);
+}
+
+/* Keep underlines visible at rest, including when surrounded by other ink. */
+@media screen {
+  .markdown-rendered a.internal-link:not(.tag,.is-unresolved),
+  .markdown-source-view.mod-cm6 .cm-hmd-internal-link:not(.is-unresolved) .cm-underline {
+    color: var(--link-color);
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: .18em;
+  }
+  .markdown-rendered a.internal-link:not(.tag,.is-unresolved):hover,
+  .markdown-source-view.mod-cm6 .cm-hmd-internal-link:not(.is-unresolved) .cm-underline:hover {
+    color: var(--link-color-hover);
+    text-decoration-thickness: 2px;
+  }
+  .markdown-rendered a.external-link:not(.tag) {
+    color: var(--link-external-color);
+    text-decoration-line: underline;
+  }
+}

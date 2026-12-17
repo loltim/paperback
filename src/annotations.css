@@ -1,0 +1,171 @@
+/* Reading view puts data-task on the row. Live Preview can put it on the input.
+   Draw at a shared 20-unit scale, independent of the chosen text font. */
+:is(li.task-list-item, .HyperMD-task-line, input.task-list-item-checkbox) {
+  &[data-task="/"] {
+    --paperback-stamp: var(--paperback-teal);
+    --paperback-symbol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round' d='M5 3h10q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Z'/><path d='M4 15 16 4V15Q16 16 15 16H5Z'/></svg>");
+  }
+  &[data-task="-"] {
+    --paperback-stamp: var(--text-muted);
+    --paperback-symbol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round' d='M5 3h10q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM6.5 10h7'/></svg>");
+  }
+  &[data-task=">"] {
+    --paperback-stamp: var(--paperback-teal);
+    --paperback-symbol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round' d='M3 10h13m-5-5 5 5-5 5'/></svg>");
+  }
+  &[data-task="?"] {
+    --paperback-stamp: var(--paperback-violet);
+    --paperback-symbol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round' d='M10 2a8 8 0 1 1 0 16 8 8 0 1 1 0-16M7.6 7.6a2.45 2.45 0 1 1 3.9 2c-1 .7-1.5 1-1.5 2M10 14.4v.1'/></svg>");
+  }
+  &[data-task="!"] {
+    --paperback-stamp: var(--paperback-ink);
+    --paperback-symbol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round' d='M8.7 3.7q1.3-2.4 2.6 0l6.5 11.2q1.1 2-1.3 2h-13q-2.4 0-1.3-2ZM10 7.6v3.6M10 14v.1'/></svg>");
+  }
+  &[data-task="*"] {
+    --paperback-stamp: var(--paperback-gold);
+    --paperback-symbol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round' d='M10 1.8l2.45 5.1 5.65.8-4.1 4 .96 5.6L10 14.65 5.04 17.3 6 11.7l-4.1-4 5.65-.8Z'/></svg>");
+  }
+  &[data-task="i"] {
+    --paperback-stamp: var(--paperback-teal);
+    --paperback-symbol: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round' d='M10 2a8 8 0 1 1 0 16 8 8 0 1 1 0-16M9.9 6.1v.1M8.8 9.25H10V14m-1.3 0h2.6'/></svg>");
+  }
+}
+
+:is(li.task-list-item, .HyperMD-task-line):is([data-task="/"], [data-task="-"], [data-task=">"], [data-task="?"], [data-task="!"], [data-task="*"], [data-task="i"]) {
+  --checklist-done-color: var(--text-normal);
+  --checklist-done-decoration: none;
+  text-decoration: none;
+  color: var(--text-normal);
+  &[data-task="-"] {
+    --checklist-done-color: var(--text-muted);
+    --checklist-done-decoration: line-through;
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+}
+:is(li.task-list-item, .HyperMD-task-line):is([data-task="/"], [data-task="-"], [data-task=">"], [data-task="?"], [data-task="!"], [data-task="*"], [data-task="i"]) > input.task-list-item-checkbox,
+input.task-list-item-checkbox:is([data-task="/"], [data-task="-"], [data-task=">"], [data-task="?"], [data-task="!"], [data-task="*"], [data-task="i"]) {
+  appearance: none;
+  position: relative;
+  color: var(--paperback-stamp);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  &::after, &:checked::after {
+    content: "";
+    position: absolute;
+    inset: -6%;
+    width: auto;
+    height: auto;
+    margin: 0;
+    background: currentColor;
+    mask: var(--paperback-symbol) center / contain no-repeat;
+    transform: none;
+    pointer-events: none;
+    print-color-adjust: exact;
+  }
+  &:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  @media (forced-colors: active) {
+    &::after, &:checked::after { forced-color-adjust: none; background: ButtonText; }
+  }
+}
+
+/* Use the same label stock for inline tags and the tags property only. */
+body {
+  --tag-background: color-mix(in srgb, var(--paperback-cornflower) var(--paperback-tint), transparent);
+  --tag-background-hover: color-mix(in srgb, var(--paperback-cornflower) var(--paperback-tint-hover), transparent);
+  --tag-color: var(--paperback-cornflower-ink);
+  --tag-color-hover: var(--text-normal);
+  --tag-border-color: transparent;
+  --tag-border-width: 1px;
+  --tag-border-color-hover: var(--tag-border-color);
+  --tag-padding-x: .45em;
+  --tag-padding-y: .12em;
+  --tag-radius: var(--paperback-radius-control);
+}
+.metadata-property[data-property-type="tags"] .multi-select-pill {
+  padding: var(--tag-padding-y) var(--tag-padding-x);
+  align-items: center;
+  gap: 4px;
+  color: var(--tag-color);
+  background: var(--tag-background);
+  border-radius: var(--tag-radius);
+  box-shadow: inset 0 0 0 1px var(--tag-border-color);
+}
+.metadata-property[data-property-type="tags"] .multi-select-pill:hover {
+  background: var(--tag-background-hover);
+  color: var(--tag-color-hover);
+}
+
+.metadata-property .metadata-property-key {
+  align-items: center;
+  gap: 6px;
+}
+.metadata-property .metadata-property-icon { color: var(--text-muted); }
+.metadata-property-value :is(input,textarea)::placeholder { color: var(--text-faint); }
+body {
+  --checklist-done-color: var(--text-muted);
+  --checklist-done-decoration: line-through;
+}
+@media (hover: hover) and (forced-colors: none) {
+  .metadata-property[data-property-type="tags"] .multi-select-pill:not(:hover,:focus-within) .multi-select-pill-remove-button {
+    opacity: .65;
+  }
+  input.task-list-item-checkbox:not(:checked,:disabled):hover {
+    background-color: color-mix(in srgb, var(--paperback-tab-leaf) 24%, transparent);
+    border-color: var(--checkbox-color);
+  }
+}
+
+/* Balanced property rows. Keep the label independent of editable value text. */
+.metadata-container .metadata-properties-heading,
+.metadata-container .metadata-add-button {
+  color: var(--text-muted);
+  font-size: var(--metadata-label-font-size);
+}
+.metadata-container .metadata-properties-heading {
+  font-weight: 600;
+  margin-block-end: 5px;
+}
+.metadata-container .metadata-add-button { margin-block-start: 2px; }
+.metadata-property {
+  min-block-size: 32px;
+  padding: var(--metadata-property-padding);
+  border-radius: var(--metadata-property-radius);
+}
+.metadata-property :is(.metadata-property-key, .metadata-property-value) {
+  min-inline-size: 0;
+  min-block-size: 24px;
+  line-height: 1.45;
+}
+.metadata-property .metadata-property-key {
+  font-size: var(--metadata-label-font-size);
+  color: var(--metadata-label-text-color);
+  font-weight: var(--metadata-label-font-weight);
+}
+.metadata-property .metadata-property-key :is(.metadata-property-key-input,input) {
+  min-inline-size: 0;
+  font-size: inherit;
+  font-weight: var(--metadata-label-font-weight);
+  text-overflow: ellipsis;
+}
+.metadata-property .metadata-property-value {
+  font-size: var(--metadata-input-font-size);
+  font-weight: var(--metadata-input-font-weight);
+  overflow-wrap: anywhere;
+}
+.metadata-property-value :is(input,textarea,.metadata-input-longtext,.multi-select-pill,.internal-link) {
+  font-size: inherit;
+  font-weight: var(--metadata-input-font-weight);
+}
+.metadata-property[data-property-type="tags"] .multi-select-container {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.metadata-property[data-property-type="tags"] .multi-select-pill {
+  font-size: .9333em;
+  line-height: 1.35;
+}

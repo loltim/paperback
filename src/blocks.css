@@ -1,0 +1,152 @@
+/* Native variables preserve CodeMirror selection, folding and table handles. */
+body {
+  --list-indent: 1.65em;
+  --list-spacing: 0.18em;
+  --list-marker-color: var(--text-muted);
+  --list-bullet-size: 0.32em;
+  --checkbox-radius: var(--paperback-radius-detail);
+  --checkbox-size: 0.95em;
+  --table-header-background: transparent;
+  --table-header-background-hover: var(--background-modifier-hover);
+  --table-header-weight: 700;
+  --table-border-color: var(--background-modifier-border);
+  --table-row-background-hover: var(--paperback-wash);
+  --table-text-size: 0.95em;
+  --table-line-height: 1.48;
+  --code-size: 0.89em;
+  --code-radius: var(--paperback-radius-control);
+  --code-background: color-mix(in srgb, var(--paperback-tab-indigo) 9%, var(--background-primary));
+  --code-comment: var(--text-muted);
+  --code-keyword: var(--paperback-violet);
+  --code-function: var(--paperback-teal);
+  --code-string: var(--paperback-teal);
+  --code-value: var(--paperback-ink);
+  --code-padding-y: 0.85em;
+  --code-padding-x: 1em;
+  --callout-radius: var(--paperback-radius-control);
+  --callout-padding: 0.82em 1em;
+  --callout-title-weight: 700;
+  --callout-blend-mode: normal;
+  --callout-default: var(--paperback-teal-rgb);
+  --callout-summary: var(--paperback-indigo-rgb);
+  --callout-abstract: var(--callout-summary);
+  --callout-info: var(--paperback-teal-rgb);
+  --callout-todo: var(--paperback-indigo-rgb);
+  --callout-tip: var(--paperback-teal-rgb);
+  --callout-success: var(--paperback-leaf-rgb);
+  --callout-question: var(--paperback-gold-rgb);
+  --callout-warning: var(--paperback-persimmon-rgb);
+  --callout-fail: var(--paperback-vermilion-rgb);
+  --callout-error: var(--paperback-vermilion-rgb);
+  --callout-danger: var(--callout-error);
+  --callout-failure: var(--callout-fail);
+  --callout-bug: var(--paperback-rose-rgb);
+  --callout-example: var(--paperback-violet-rgb);
+  --callout-quote: var(--color-base-70-rgb);
+}
+
+/* Give wide display equations their own scroll area. Keep MathJax fonts. */
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .math-block mjx-container[display="true"] {
+  overflow-x: auto;
+  padding-block: 0.32em;
+  margin-block: 0.68em;
+  color: var(--text-normal);
+}
+
+/* Horizontal rules for reading. Preserve borders and drag handles while editing. */
+.markdown-rendered:not(.markdown-source-view *) table:not(.dataview,.table-view-table) > :is(thead,tbody) > tr > :is(th,td) {
+  border-width: 0 0 1px;
+  border-block-end-color: var(--table-border-color);
+}
+.markdown-rendered:not(.markdown-source-view *) table:not(.dataview,.table-view-table) > thead > tr > th {
+  border-block-end-color: var(--paperback-rule);
+  background-color: transparent;
+}
+
+/* Leave fold handles and the two-column margin note alone. */
+@media screen and (forced-colors: none) {
+  .callout:not([data-callout="margin"]),
+  .markdown-rendered blockquote:not(.callout) {
+    position: relative;
+  }
+  .markdown-rendered blockquote:not(.callout) {
+    border-inline-start: none;
+    padding-inline-start: 1em;
+  }
+  .callout:not([data-callout="margin"])::before,
+  .markdown-rendered blockquote:not(.callout)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 3px;
+    width: 2px;
+    border-radius: var(--paperback-radius-detail);
+    background: var(--blockquote-border-color);
+    pointer-events: none;
+  }
+  .callout:not([data-callout="margin"])::before {
+    width: 3px;
+    inset-block: 6px;
+    background: rgba(var(--callout-color, var(--callout-default)), .68);
+  }
+  .callout-icon { --icon-size: 1em; --icon-stroke: 1.75px; }
+  .markdown-preview-view .markdown-preview-sizer > hr,
+  .markdown-preview-view .markdown-preview-sizer > .el-hr > hr {
+    width: 36%;
+    max-width: 14rem;
+    margin: 2em auto;
+    border: 0;
+    border-block-start: 1px solid var(--paperback-rule);
+  }
+}
+
+/* Keep custom callouts, margins, focus indicators and printed pages independent. */
+@media screen and (forced-colors: none) {
+  .theme-light .callout:is(
+    [data-callout="note"], [data-callout="info"], [data-callout="tip"],
+    [data-callout="hint"], [data-callout="important"], [data-callout="abstract"],
+    [data-callout="summary"], [data-callout="tldr"], [data-callout="todo"],
+    [data-callout="success"], [data-callout="check"], [data-callout="done"],
+    [data-callout="question"], [data-callout="help"], [data-callout="faq"],
+    [data-callout="warning"], [data-callout="caution"], [data-callout="attention"],
+    [data-callout="failure"], [data-callout="fail"], [data-callout="missing"],
+    [data-callout="danger"], [data-callout="error"], [data-callout="bug"],
+    [data-callout="example"], [data-callout="quote"], [data-callout="cite"],
+    [data-callout="source"], [data-callout="method"], [data-callout="result"],
+    [data-callout="hypothesis"], [data-callout="limitation"]
+  ) {
+    --callout-border-width: 0px;
+    border-width: 0;
+    background-color: color-mix(in srgb, rgb(var(--callout-color, var(--callout-default))) var(--paperback-callout-tint), var(--background-primary));
+  }
+  .theme-light .callout:not([data-callout="margin"]) > .callout-title > .callout-icon,
+  .theme-light .callout:not([data-callout="margin"]) > .callout-title > .callout-icon > svg {
+    color: inherit;
+  }
+}
+
+/* Use the same surfaces as Canvas. Preserve custom callouts, quotes and margin notes. */
+@media screen and (forced-colors: none) {
+  .theme-dark .callout:is([data-callout="note"],[data-callout="info"],[data-callout="tip"],[data-callout="hint"],[data-callout="important"],[data-callout="source"],[data-callout="method"],[data-callout="result"]) {
+    background-color: var(--paperback-paper-teal);
+  }
+  .theme-dark .callout:is([data-callout="abstract"],[data-callout="summary"],[data-callout="tldr"],[data-callout="todo"]) {
+    background-color: var(--paperback-paper-indigo);
+  }
+  .theme-dark .callout:is([data-callout="success"],[data-callout="check"],[data-callout="done"]) {
+    background-color: var(--paperback-paper-leaf);
+  }
+  .theme-dark .callout:is([data-callout="question"],[data-callout="help"],[data-callout="faq"],[data-callout="limitation"]) {
+    background-color: var(--paperback-paper-gold);
+  }
+  .theme-dark .callout:is([data-callout="warning"],[data-callout="caution"],[data-callout="attention"]) {
+    background-color: var(--paperback-paper-persimmon);
+  }
+  .theme-dark .callout:is([data-callout="failure"],[data-callout="fail"],[data-callout="missing"],[data-callout="danger"],[data-callout="error"]) {
+    background-color: var(--paperback-paper-vermilion);
+  }
+  .theme-dark .callout[data-callout="bug"] { background-color: var(--paperback-paper-rose); }
+  .theme-dark .callout:is([data-callout="example"],[data-callout="hypothesis"]) {
+    background-color: var(--paperback-paper-violet);
+  }
+}

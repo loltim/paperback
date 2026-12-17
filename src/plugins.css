@@ -1,0 +1,142 @@
+/* Optional integrations. Do not hide plugin controls or override icon colours. */
+#calendar-container {
+  --color-background-day-active: var(--interactive-accent);
+  --color-text-day-active: var(--text-on-accent);
+  --color-text-today: var(--text-accent);
+  --color-background-day-hover: var(--background-modifier-hover);
+  --color-dot: var(--text-muted);
+  --color-dot-active: var(--text-on-accent);
+  --color-text-heading: var(--text-muted);
+  --color-text-day: var(--text-normal);
+  --color-text-month: var(--text-normal);
+  --color-text-year: var(--text-accent);
+  font-variant-numeric: tabular-nums;
+}
+#calendar-container .day { border-radius: var(--paperback-radius-control); }
+#calendar-container .day.today:not(.active) {
+  box-shadow: inset 0 0 0 1px var(--text-accent);
+  font-weight: 700;
+}
+.nav-files-container :is(.iconize-icon, .obsidian-icon-folder-icon) {
+  flex-shrink: 0;
+  align-self: center;
+}
+.markdown-rendered table.dataview.table-view-table {
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+.markdown-rendered table.dataview.table-view-table > thead > tr > th {
+  background-color: var(--table-header-background);
+  color: var(--table-header-color, var(--text-normal));
+  border-bottom: 1px solid var(--table-border-color);
+}
+.markdown-rendered table.dataview.table-view-table > tbody > tr > td {
+  border-bottom: 1px solid var(--table-border-color);
+  vertical-align: top;
+}
+.block-language-dataview .table-view-table { margin-block: 0.5em; }
+.block-language-dataview { overflow-x: auto; }
+.markdown-rendered .contains-task-list.plugin-tasks-query-result {
+  --list-spacing: 0.32em;
+}
+.plugin-tasks-query-result .tasks-backlink,
+.plugin-tasks-query-result .tasks-edit,
+.plugin-tasks-query-result .tasks-postpone {
+  color: var(--text-muted);
+  font-size: 0.88em;
+}
+.plugin-tasks-query-result .tasks-due { font-variant-numeric: tabular-nums; }
+
+/* Zotero imports are Markdown. Also cover linked PDF annotations and references. */
+.markdown-rendered a[href^="zotero://"],
+.markdown-source-view a[href^="zotero://"] {
+  color: var(--paperback-teal);
+  text-decoration-style: dotted;
+  text-underline-offset: 0.18em;
+}
+.markdown-rendered :is(.csl-entry, .csl-bib-body) { line-height: 1.52; }
+.markdown-rendered .csl-entry + .csl-entry { margin-top: 0.65em; }
+.markdown-rendered .citation, .cm-s-obsidian .cm-hmd-citation {
+  color: var(--paperback-teal);
+}
+:is(#editingToolbarModalBar, #editingToolbarPopoverBar) {
+  --editing-toolbar-background-color: var(--background-secondary);
+  --editing-toolbar-icon-color: var(--text-muted);
+  border-color: var(--background-modifier-border);
+  border-radius: var(--paperback-radius-control);
+}
+:is(#editingToolbarModalBar, #editingToolbarPopoverBar) .editingToolbarCommandItem:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+  border-radius: var(--paperback-radius-control);
+}
+.workspace-leaf-content[data-type*="longform"] {
+  --nav-item-background-active: var(--background-modifier-active-hover);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-radius: var(--paperback-radius-control);
+}
+.workspace-leaf-content[data-type*="longform"] :is(.tree-item-inner, .longform-scene-title) {
+  line-height: 1.45;
+}
+
+/* Reduce only the gap between the Calendar tab and its month heading. */
+body:not(.is-mobile) .workspace-leaf-content[data-type="calendar"] .view-content:has(#calendar-container) {
+  padding-block-start: 6px;
+}
+body:not(.is-mobile) #calendar-container,
+body:not(.is-mobile) #calendar-container .nav {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
+/* A lower sidebar group with just Calendar needs no permanent tab bar.
+   Keep a small hover target. Reveal the original controls without moving dates. */
+@media screen and (hover: hover) and (pointer: fine) {
+  body:not(.is-mobile) :is(.mod-left-split,.mod-right-split)
+    .workspace-tabs:not(.mod-top,.mod-stacked):has(> .workspace-tab-container > .workspace-leaf > .workspace-leaf-content[data-type="calendar"])
+    > .workspace-tab-header-container:has(.workspace-tab-header):not(:has(.workspace-tab-header ~ .workspace-tab-header)) {
+    --paperback-cal-strip: 6px;
+    position: relative;
+    z-index: 2;
+    height: var(--header-height, 40px);
+    margin-block-end: calc(var(--paperback-cal-strip) - var(--header-height, 40px));
+    background: var(--background-secondary);
+    &:not(:hover,:focus-within) {
+      clip-path: inset(0 0 calc(100% - var(--paperback-cal-strip)) 0);
+      opacity: 0;
+    }
+  }
+}
+
+/* Calendar creates an ordinary Modal with h2, p and exactly two buttons.
+   Match that structure only while the calendar view is mounted. */
+body:not(.is-mobile):has(.workspace-leaf-content[data-type="calendar"])
+  .modal:not(.mod-settings,.mod-warning):has(> .modal-content > h2:first-child + p + .modal-button-container:last-child > button:first-child + button.mod-cta:last-child) {
+  padding: 16px;
+  min-height: 0;
+  height: auto;
+  gap: 0;
+  > .modal-header:is(:empty,:has(> .modal-title:only-child:empty)) { display: none; }
+  > .modal-content {
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    > h2 {
+      margin: 0;
+      padding-inline-end: 30px;
+      font-size: 1.15em;
+      line-height: 1.3;
+    }
+    > p {
+      margin: 8px 0 0;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    > .modal-button-container {
+      padding: 0;
+      margin: 14px 0 0;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  }
+}

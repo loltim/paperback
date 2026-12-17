@@ -1,0 +1,89 @@
+/* Ignore files, spacers and Obsidian's invisible root when counting siblings. */
+.nav-files-container .nav-folder:not(.mod-root):not(.nav-folder:not(.mod-root) *) {
+  &:nth-child(8n + 1 of .nav-folder:not(.mod-root)) { --paperback-pigment: var(--paperback-vermilion); --paperback-marker: var(--paperback-tab-vermilion); }
+  &:nth-child(8n + 2 of .nav-folder:not(.mod-root)) { --paperback-pigment: var(--paperback-persimmon); --paperback-marker: var(--paperback-tab-persimmon); }
+  &:nth-child(8n + 3 of .nav-folder:not(.mod-root)) {
+    --paperback-pigment: var(--paperback-gold); --paperback-marker: var(--paperback-tab-gold);
+  }
+  &:nth-child(8n + 4 of .nav-folder:not(.mod-root)) { --paperback-pigment: var(--paperback-leaf); --paperback-marker: var(--paperback-tab-leaf); }
+  &:nth-child(8n + 5 of .nav-folder:not(.mod-root)) { --paperback-pigment: var(--paperback-teal); --paperback-marker: var(--paperback-tab-teal); }
+  &:nth-child(8n + 6 of .nav-folder:not(.mod-root)) { --paperback-pigment: var(--paperback-indigo); --paperback-marker: var(--paperback-tab-indigo); }
+  &:nth-child(8n + 7 of .nav-folder:not(.mod-root)) { --paperback-pigment: var(--paperback-violet); --paperback-marker: var(--paperback-tab-violet); }
+  &:nth-child(8n + 8 of .nav-folder:not(.mod-root)) { --paperback-pigment: var(--paperback-rose); --paperback-marker: var(--paperback-tab-rose); }
+}
+
+body {
+  --paperback-strength: 100%;
+}
+
+:where(body:not(.paperback-off)) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-title:not(
+  .paperback-roots-only .nav-folder:not(.mod-root) .nav-folder .nav-folder-title
+) {
+  --paperback-swatch: color-mix(in srgb, var(--paperback-pigment) var(--paperback-strength), var(--background-secondary));
+  --nav-item-color: color-mix(in srgb, var(--paperback-pigment) var(--paperback-strength), var(--text-normal));
+  --icon-color: var(--nav-item-color);
+
+  &:is(.paperback-filled *),
+  &:is(.paperback-tinted *),
+  &:is(body:not(.paperback-text,.paperback-filled,.paperback-tinted,.paperback-index,.paperback-off) *),
+  &:is(.paperback-index *) {
+    --nav-item-color: var(--text-normal);
+  }
+
+  &:where(:not(:hover, .is-active, .is-selected, .is-being-dragged, .is-being-dragged-over, .is-being-renamed)) {
+    &:is(.paperback-filled *) {
+      background-color: color-mix(in srgb, var(--paperback-swatch) var(--paperback-fill), var(--background-secondary));
+    }
+    &:is(.paperback-tinted *) {
+      background-color: color-mix(in srgb, var(--paperback-swatch) calc(var(--paperback-fill) * 0.45), var(--background-secondary));
+    }
+  }
+
+  &:is(body:not(.paperback-text,.paperback-filled,.paperback-tinted,.paperback-index,.paperback-off) *) {
+    position: relative;
+    /* Row bounds can extend into the gutter. Use the disclosure wrapper as
+       a containing block without changing its native positioning or hit area. */
+    & > .nav-folder-collapse-indicator:not(svg) { contain: layout; }
+    & > .nav-folder-collapse-indicator:not(svg)::after,
+    &:not(:has(> .nav-folder-collapse-indicator:not(svg)))::before {
+      content: "";
+      position: absolute;
+      inset: auto;
+      inset-block-start: 50%;
+      inset-inline-start: -7px;
+      transform: translateY(-50%);
+      margin: 0;
+      padding: 0;
+      inline-size: 5px;
+      block-size: 18px;
+      border-radius: var(--paperback-radius-detail);
+      pointer-events: none;
+      background-color: color-mix(in srgb, var(--paperback-marker) var(--paperback-strength), var(--background-secondary));
+    }
+    /* Alternate trees without a disclosure wrapper keep a row-based strip. */
+    &:not(:has(> .nav-folder-collapse-indicator:not(svg)))::before {
+      inset-inline-start: 1px;
+    }
+  }
+  &:is(.paperback-index *) {
+    border-inline-end: 12px solid var(--paperback-swatch);
+  }
+}
+
+body:not(.paperback-off, .paperback-roots-only) .nav-files-container .nav-folder:not(.mod-root) {
+  --nav-indentation-guide-color: color-mix(in srgb, var(--paperback-pigment) 18%, transparent);
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile, .is-grabbing, .paperback-off) .nav-files-container
+    .nav-folder:not(.mod-root) > .nav-folder-title:hover:not(
+      .is-selected, .is-active, .is-being-dragged, .is-being-dragged-over, .is-being-renamed,
+      .paperback-roots-only .nav-folder:not(.mod-root) .nav-folder .nav-folder-title
+    ) {
+    --nav-item-color-hover: color-mix(in srgb, var(--nav-item-color) 76%, var(--text-normal));
+    --nav-item-background-hover: color-mix(in srgb, var(--paperback-swatch) 11%, var(--background-secondary));
+    color: var(--nav-item-color-hover);
+    background-color: var(--nav-item-background-hover);
+    border-radius: var(--paperback-row-radius);
+  }
+}

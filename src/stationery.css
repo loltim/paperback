@@ -1,0 +1,49 @@
+/* Transparent washes over the current sheet. */
+body {
+  --highlight-background-yellow: color-mix(in srgb, var(--paperback-butter) var(--paperback-mark), transparent);
+  --highlight-background-orange: color-mix(in srgb, var(--paperback-tab-persimmon) var(--paperback-mark), transparent);
+  --highlight-background-green: color-mix(in srgb, var(--paperback-tab-leaf) var(--paperback-mark), transparent);
+  --highlight-background-blue: color-mix(in srgb, var(--paperback-tab-indigo) var(--paperback-mark), transparent);
+  --highlight-background-purple: color-mix(in srgb, var(--paperback-tab-violet) var(--paperback-mark), transparent);
+  --highlight-background-red: color-mix(in srgb, var(--paperback-tab-vermilion) var(--paperback-mark), transparent);
+}
+body:is(.theme-light, .theme-dark) {
+  --text-highlight-bg: var(--highlight-background-yellow);
+  --highlight-background: var(--text-highlight-bg);
+}
+
+/* Keep the native hit area, tooltip and focus. Reveal the pin on interaction. */
+@media screen and (forced-colors: none) {
+  body.paperback-ribbon:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked)
+    .workspace-tab-header-status-icon.mod-pinned:not(:hover, :focus-within) svg {
+    color: var(--paperback-ink);
+    background: currentColor;
+    clip-path: polygon(20% 0, 80% 0, 80% 100%, 50% 77%, 20% 100%);
+  }
+}
+
+/* Also support explicit HTML marks in readers without native colour classes. */
+.markdown-rendered mark[data-highlight="yellow"] { background-color: var(--highlight-background-yellow); }
+.markdown-rendered mark[data-highlight="orange"] { background-color: var(--highlight-background-orange); }
+.markdown-rendered mark[data-highlight="green"] { background-color: var(--highlight-background-green); }
+.markdown-rendered mark[data-highlight="blue"] { background-color: var(--highlight-background-blue); }
+.markdown-rendered mark[data-highlight="purple"] { background-color: var(--highlight-background-purple); }
+.markdown-rendered mark[data-highlight="red"] { background-color: var(--highlight-background-red); }
+
+/* Clone the stroke at each line break. Leave browser selection and print alone. */
+@media screen {
+  .markdown-rendered :not(pre) > code,
+  .markdown-rendered mark,
+  .markdown-source-view.mod-cm6.is-live-preview :is(.cm-highlight,.cm-inline-code):not(.cm-formatting,.cm-hmd-codeblock) {
+    padding: 2px 3px;
+    margin-inline: -1px;
+    border-radius: var(--paperback-radius-control);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Cancel the full horizontal advance in CodeMirror, including split tokens. */
+  .markdown-source-view.mod-cm6.is-live-preview :is(.cm-highlight,.cm-inline-code):not(.cm-formatting,.cm-hmd-codeblock) {
+    margin-inline: -3px;
+  }
+}

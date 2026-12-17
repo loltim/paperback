@@ -1,0 +1,73 @@
+/* @settings
+name: Paperback
+id: paperback
+settings:
+  - id: paperback-writing
+    title: Writing
+    type: heading
+    level: 1
+  - id: paperback-width
+    title: Reading width
+    description: Enable Readable line length in Appearance. A note layout can override this width.
+    type: class-select
+    default: paperback-normal-width
+    options:
+      - {label: Narrow (60ch), value: paperback-narrow}
+      - {label: Standard (68ch), value: paperback-normal-width}
+      - {label: Wide (84ch), value: paperback-broad}
+  - id: paperback-focus
+    title: Quiet writing
+    description: Dim inactive controls and folder colours while typing on desktop.
+    type: class-toggle
+    default: false
+  - id: paperback-line-mark
+    title: Mark the current line
+    description: A short pencil mark beside the focused editor line.
+    type: class-toggle
+    default: false
+  - id: paperback-navigation
+    title: Filing
+    type: heading
+    level: 1
+  - id: paperback-folders
+    title: Folder colours
+    description: Colours follow top-level folder order and repeat every eight folders.
+    type: class-select
+    default: paperback-line
+    options:
+      - {label: Coloured text, value: paperback-text}
+      - {label: Accent tabs, value: paperback-line}
+      - {label: Neutral, value: paperback-off}
+  - id: paperback-roots-only
+    title: Keep subfolders neutral
+    description: Apply colour to top-level folders only.
+    type: class-toggle
+    default: false
+  - id: paperback-strength
+    title: Folder colour intensity
+    description: Adjust accent tabs or coloured text. Neutral folders stay unchanged.
+    type: variable-number-slider
+    default: 100
+    min: 25
+    max: 100
+    step: 5
+    format: "%"
+  - id: paperback-details
+    title: Details
+    type: heading
+    level: 1
+    collapsed: true
+  - id: paperback-density
+    title: Desktop spacing
+    type: class-select
+    default: paperback-standard
+    options:
+      - {label: Compact, value: paperback-compact}
+      - {label: Standard, value: paperback-standard}
+      - {label: Comfortable, value: paperback-comfortable}
+  - id: paperback-ribbon
+    title: Ribbon bookmarks
+    description: Show a small ribbon on pinned desktop tabs. Hover to reveal the pin.
+    type: class-toggle
+    default: false
+*/

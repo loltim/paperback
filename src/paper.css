@@ -1,0 +1,40 @@
+/* Draw on the scrolling sheet. Guide spacing follows type size, not pixels. */
+@media screen and (forced-colors: none) {
+  body {
+    --paperback-rule-colour: color-mix(in srgb, var(--text-normal) 8%, transparent);
+    --paperback-ruling: linear-gradient(to bottom, transparent calc(100% - 1px), var(--paperback-rule-colour) 0);
+    --paperback-dots: radial-gradient(circle, color-mix(in srgb, var(--text-normal) 17%, transparent) 0.8px, transparent 1px);
+    --paperback-squares: var(--paperback-ruling), linear-gradient(to right, transparent calc(100% - 1px), var(--paperback-rule-colour) 0);
+  }
+  :is(body,.markdown-preview-view,.markdown-source-view):is(.paperback-ruled, .folio-ruled) {
+    --paperback-sheet: var(--paperback-ruling);
+    --paperback-grid-step: calc(1em * var(--line-height-normal));
+  }
+  :is(body,.markdown-preview-view,.markdown-source-view):is(.paperback-dotted, .folio-dotted) {
+    --paperback-sheet: var(--paperback-dots);
+    --paperback-grid-step: 1.15em;
+  }
+  :is(body,.markdown-preview-view,.markdown-source-view):is(.paperback-grid, .folio-grid) {
+    --paperback-sheet: var(--paperback-squares);
+    --paperback-grid-step: 1.15em;
+  }
+  :is(.markdown-preview-view,.markdown-source-view):is(.paperback-plain, .folio-plain) { --paperback-sheet: none; }
+  :is(body,.markdown-preview-view,.markdown-source-view):is(.paperback-ruled, .paperback-dotted, .paperback-grid, .folio-ruled, .folio-dotted, .folio-grid)
+    :is(.markdown-preview-sizer,.cm-sizer):not(.markdown-embed *) {
+    background-image: var(--paperback-sheet);
+    background-size: var(--paperback-grid-step) var(--paperback-grid-step);
+  }
+}
+.paperback-rule-short .markdown-rendered hr {
+  width: 4em;
+  margin: 2em auto;
+  border: 0;
+  border-top: 1px solid var(--text-muted);
+}
+.paperback-rule-dots .markdown-rendered hr {
+  width: 2.5em;
+  height: 0.4em;
+  border: 0;
+  margin: 2em auto;
+  background: radial-gradient(circle, var(--text-muted) 0.1em, transparent 0.13em) center / 33.333% 100%;
+}

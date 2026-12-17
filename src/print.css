@@ -1,0 +1,57 @@
+/* Leave page size, margins and scale to the export dialog. */
+@media print {
+  body:is(.theme-light, .theme-dark) {
+    color-scheme: light;
+    --background-primary: white;
+    --background-primary-alt: #f7f7f5;
+    --background-secondary: #f2f2ef;
+    --background-modifier-border: #c9c9c4;
+    --text-normal: #22282b;
+    --text-muted: #494f52;
+    --text-faint: #595f61;
+    --text-accent: #89361f;
+    --link-color: #89361f;
+    --paperback-teal: #185668;
+    --tag-color: var(--text-normal);
+    --tag-background: transparent;
+    --blockquote-border-color: #276452;
+    --code-string: #276452;
+    --code-value: #89361f;
+    --embed-border-start: 2px solid #276452;
+    --footnote-ref-color: #89361f;
+    --paperback-ink: #89361f;
+    --paperback-gold: #705417;
+    --paperback-violet: #68396b;
+    --paperback-leaf: #39644c;
+    --paperback-note: 46, 115, 91;
+    --paperback-note-title: #285448;
+    --callout-info: 37, 100, 120;
+    --callout-question: 123, 86, 18;
+    --callout-example: 115, 72, 112;
+    --callout-warning: 162, 65, 32;
+    background: white;
+    color: var(--text-normal);
+  }
+  .markdown-rendered :is(h1,h2,h3,h4,h5,h6,.callout-title,thead) {
+    break-after: avoid;
+  }
+  .markdown-rendered :is(pre,figure,tr,.callout,blockquote,.math-block) {
+    break-inside: avoid;
+  }
+  .markdown-rendered :is(p,li) { orphans: 3; widows: 3; }
+  .markdown-rendered thead { display: table-header-group; }
+  .markdown-rendered pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .markdown-rendered a { text-decoration: underline; color: var(--link-color); }
+  .markdown-rendered a:is(.external-link, [href^="http"]) { color: var(--paperback-teal); }
+  .markdown-rendered mark {
+    color: var(--text-normal);
+    print-color-adjust: exact;
+    border-bottom: 0.5pt solid #777;
+  }
+  .markdown-rendered .callout {
+    --callout-title-color: var(--text-normal);
+    background: transparent;
+    border-block: 0.6pt solid var(--background-modifier-border);
+    border-radius: 0;
+  }
+}

@@ -1,0 +1,57 @@
+body :is(.menu-item, .suggestion-item, .vertical-tab-nav-item, .mobile-toolbar-option,
+    .nav-files-container .tree-item-self, .markdown-rendered a):focus-visible {
+  outline: 2px solid var(--paperback-focus-ring);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(.workspace-tab-header, .tree-item-self, .menu-item, .clickable-icon,
+      .setting-item, .suggestion-item, .vertical-tab-nav-item, .task-list-item-checkbox) {
+    transition: none;
+    animation: none;
+  }
+  body :is(.cm-scroller, .markdown-preview-view, .nav-files-container) {
+    scroll-behavior: auto;
+  }
+}
+@media (prefers-contrast: more) {
+  body:is(.theme-light,.theme-dark) {
+    --text-muted: var(--text-normal);
+    --text-faint: var(--text-normal);
+    --background-modifier-border: var(--color-base-50);
+    --icon-opacity: 1;
+  }
+  .markdown-rendered a:is(.internal-link,.external-link) { text-decoration-color: currentColor; }
+}
+@media (forced-colors: active) {
+  body :is(.tree-item-self.is-active, .suggestion-item.is-selected, .menu-item.selected,
+    .workspace-tab-header.is-active, .vertical-tab-nav-item.is-active) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  body :is(a, button, .tree-item-self, .clickable-icon):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Permit long titles and paths to break inside a narrow split. */
+:is(.markdown-preview-view,.markdown-source-view) .inline-title,
+.markdown-rendered :is(h1,h2,h3,h4,h5,h6,a.tag,.internal-link,.external-link),
+.metadata-property[data-property-type="tags"] .multi-select-pill-content {
+  overflow-wrap: anywhere;
+}
+.metadata-property[data-property-type="tags"] .multi-select-pill {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.metadata-property[data-property-type="tags"] .multi-select-pill-content {
+  min-inline-size: 0;
+  white-space: normal;
+}
+body :is(.checkbox-container,.dropdown,.workspace-tab-header,.task-list-item-checkbox,button):focus-visible {
+  outline: 2px solid var(--paperback-focus-ring);
+  outline-offset: 2px;
+}
+@media (prefers-contrast: more) {
+  body .nav-files-container { --paperback-strength: 25%; }
+  .markdown-rendered .tag { text-decoration: underline; }
+}

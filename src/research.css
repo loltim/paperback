@@ -1,0 +1,93 @@
+/* Page furniture stays separate from the PDF, image and annotation layers. */
+body {
+  --pdf-background: var(--background-secondary);
+  --pdf-sidebar-background: var(--background-primary-alt);
+  --pdf-shadow: 0 0 0 1px var(--background-modifier-border);
+  --pdf-spread-shadow: var(--pdf-shadow);
+  --pdf-thumbnail-shadow: var(--pdf-shadow);
+  --embed-border-start: 2px solid var(--paperback-teal);
+  --embed-padding: 0 0 0 1em;
+  --embed-action-color: var(--text-muted);
+  --embed-actions-radius: var(--paperback-radius-control);
+}
+.markdown-rendered .footnotes {
+  color: var(--text-muted);
+  font-size: var(--footnote-size);
+  line-height: var(--footnote-line-height);
+}
+.markdown-rendered .footnotes :target {
+  background-color: var(--text-highlight-bg);
+  color: var(--text-normal);
+}
+.markdown-rendered figure { margin-inline: 0; }
+.markdown-rendered figcaption {
+  font-family: var(--font-interface);
+  font-size: 0.88em;
+  color: var(--text-muted);
+  margin-block-start: 0.45em;
+}
+
+/* A source slip uses ordinary Markdown. Leave links and fold controls intact. */
+.callout[data-callout="source"] {
+  --callout-icon: lucide-book-open;
+  --callout-color: var(--callout-info);
+  --callout-title-color: var(--paperback-teal);
+  border-inline-start: 3px solid var(--paperback-teal);
+}
+.callout[data-callout="source"] .callout-title {
+  font: 600 0.9em/1.4 var(--font-interface);
+}
+
+/* The label and prose share a row only when both actually fit. */
+.callout[data-callout="margin"] {
+  --callout-icon: lucide-pencil;
+  --callout-color: var(--paperback-violet-rgb);
+  --callout-title-color: var(--paperback-plum);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+  padding: 0.75em 0;
+  background: transparent;
+  border: 0;
+  border-block: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+}
+.callout[data-callout="margin"] .callout-title {
+  flex: 0 1 10em;
+  font: 600 0.9em/1.4 var(--font-interface);
+}
+.callout[data-callout="margin"] .callout-content {
+  flex: 1 1 26em;
+  min-width: 0;
+  font-size: 0.94em;
+  line-height: 1.52;
+}
+.callout:is([data-callout="source"], [data-callout="margin"]) .callout-content > :first-child {
+  margin-block-start: 0;
+}
+.callout:is([data-callout="source"], [data-callout="margin"]) .callout-content > :last-child {
+  margin-block-end: 0;
+}
+
+/* Each annotation has a distinct title and icon in addition to its ink. */
+.callout[data-callout="hypothesis"] {
+  --callout-icon: lucide-lightbulb;
+  --callout-color: var(--callout-example);
+  --callout-title-color: var(--paperback-violet);
+}
+.callout[data-callout="method"] {
+  --callout-icon: lucide-list-ordered;
+  --callout-color: var(--callout-info);
+  --callout-title-color: var(--paperback-teal);
+}
+.callout[data-callout="result"] {
+  --callout-icon: lucide-chart-line;
+  --callout-color: var(--paperback-note);
+  --callout-title-color: var(--paperback-note-title);
+}
+.callout[data-callout="limitation"] {
+  --callout-icon: lucide-triangle-alert;
+  --callout-color: var(--callout-question);
+  --callout-title-color: var(--paperback-gold);
+}

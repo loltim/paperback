@@ -1,0 +1,112 @@
+/* Five surfaces and text roles, eight inks. Build derives RGB channels for Obsidian. */
+.theme-light {
+  --color-base-00: #fcfbfa;
+  --color-base-20: #f4f2ef;
+  --color-base-30: #e2dfdb;
+  --color-base-100: #193b60;
+  --paperback-strong: #15283f;
+  --color-base-70: #535e6b;
+  --paperback-vermilion: #be362c;
+  --paperback-persimmon: #b24706;
+  --paperback-gold: #866300;
+  --paperback-leaf: #2d723c;
+  --paperback-teal: #00716d;
+  --paperback-indigo: #2c59a6;
+  --paperback-violet: #7747ac;
+  --paperback-rose: #b03969;
+  --paperback-callout-tint: 8%;
+  --paperback-fill: 25%;
+  --paperback-mark: 64%;
+  --paperback-tint: 43%;
+  --paperback-card-tint: 11%;
+  --paperback-tint-hover: 52%;
+  --paperback-cornflower-ink: #254878;
+  --paperback-plum: #69508e;
+  --accent-h: 4.11;
+  --accent-s: 62.39%;
+  --accent-l: 45.88%;
+}
+
+.theme-dark {
+  --color-base-00: #333436;
+  --color-base-20: #3d3e40;
+  --color-base-30: #525456;
+  --color-base-100: #eceae5;
+  --paperback-strong: var(--text-normal);
+  --color-base-70: #babcc0;
+  --paperback-vermilion: #ff9985;
+  --paperback-persimmon: #ffb071;
+  --paperback-gold: #f5ce62;
+  --paperback-leaf: #a4da8c;
+  --paperback-teal: #6bd8c4;
+  --paperback-indigo: #98bdff;
+  --paperback-violet: #cdaafa;
+  --paperback-rose: #f69dbd;
+  --paperback-fill: 20%;
+  --paperback-mark: 24%;
+  --paperback-tint: 21%;
+  --paperback-card-tint: 9%;
+  /* Opaque pigment surfaces keep nested callouts predictable on charcoal. */
+  --paperback-surface-link: #ffb3a3;
+  --paperback-paper-vermilion: #563e42;
+  --paperback-paper-persimmon: #594638;
+  --paperback-paper-gold: #524b36;
+  --paperback-paper-leaf: #404f40;
+  --paperback-paper-teal: #364e4b;
+  --paperback-paper-indigo: #394a60;
+  --paperback-paper-violet: #4c435e;
+  --paperback-paper-rose: #594053;
+  --paperback-tint-hover: 25%;
+  --paperback-cornflower-ink: #d0e0ff;
+  --paperback-plum: #e6d7ff;
+  --accent-h: 9.84;
+  --accent-s: 100%;
+  --accent-l: 76.08%;
+}
+
+:is(.theme-light,.theme-dark) {
+  /* Pale pigments are decorative. Keep the eight inks for readable labels. */
+  --paperback-tab-vermilion: #f09290;
+  --paperback-tab-persimmon: #f5b17d;
+  --paperback-tab-gold: #e9da79;
+  --paperback-tab-leaf: #b5d68a;
+  --paperback-tab-teal: #87d5bb;
+  --paperback-tab-indigo: #89bfdf;
+  --paperback-tab-violet: #b6a5e1;
+  --paperback-tab-rose: #e5a1c5;
+  /* UI colours stay separate from the eight filing pigments. */
+  --paperback-cornflower: #8baef1;
+  --paperback-butter: #f6db7d;
+  --paperback-wash: color-mix(in srgb, var(--paperback-tab-indigo) 9%, transparent);
+  --paperback-rule: color-mix(in srgb, var(--text-muted) 34%, var(--background-primary));
+  --paperback-focus-ring: var(--paperback-indigo);
+  --color-base-05: color-mix(in srgb, var(--color-base-20) 35%, var(--color-base-00));
+  --color-base-10: color-mix(in srgb, var(--color-base-20) 70%, var(--color-base-00));
+  --color-base-25: color-mix(in srgb, var(--color-base-30) 50%, var(--color-base-20));
+  --color-base-35: color-mix(in srgb, var(--color-base-70) 15%, var(--color-base-30));
+  --color-base-40: color-mix(in srgb, var(--color-base-70) 34%, var(--color-base-30));
+  --color-base-50: color-mix(in srgb, var(--color-base-70) 65%, var(--color-base-30));
+  --color-base-60: color-mix(in srgb, var(--color-base-70) 92%, var(--color-base-30));
+  --background-primary: var(--color-base-00);
+  --background-primary-alt: var(--color-base-10);
+  --background-secondary: var(--color-base-20);
+  --background-secondary-alt: var(--color-base-25);
+  --background-modifier-hover: var(--color-base-25);
+  --background-modifier-border: var(--color-base-30);
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-70);
+  --text-faint: var(--color-base-60);
+  --text-on-accent: var(--color-base-00);
+  --paperback-ink: var(--paperback-vermilion);
+  --paperback-accent: var(--paperback-vermilion);
+  --paperback-note: var(--paperback-teal-rgb);
+  --paperback-note-title: var(--paperback-teal);
+  --text-accent: var(--paperback-vermilion);
+  --text-accent-hover: var(--text-normal);
+  /* Native Appearance overrides can change controls independently of link ink. */
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--text-normal);
+  --background-modifier-active-hover: color-mix(in srgb, var(--paperback-cornflower) 29%, transparent);
+  --text-selection: color-mix(in srgb, var(--paperback-cornflower) 32%, transparent);
+}

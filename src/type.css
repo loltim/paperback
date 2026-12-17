@@ -1,0 +1,127 @@
+body {
+  --font-interface-theme: "Atkinson Hyperlegible", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-monospace-theme: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-text-theme: var(--font-interface-theme);
+  --file-line-width: var(--paperback-measure, 68ch);
+  --line-height-normal: 1.65;
+  --line-height-tight: 1.32;
+  --inline-title-size: 1.8em;
+  --inline-title-weight: 700;
+  --h1-size: 1.55em;
+  --h2-size: 1.4em;
+  --h3-size: 1.2em;
+  --h4-size: 1.075em;
+  --h5-size: 1em;
+  --h6-size: 0.925em;
+}
+
+/* Keep long-form text and headings on the same scale in both views. */
+body {
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h6-color: var(--text-muted);
+  --h4-line-height: 1.38;
+  --h5-line-height: 1.4;
+  --h6-line-height: 1.45;
+  --heading-spacing: 1.4em;
+  --inline-title-margin-bottom: 0.65em;
+  --p-spacing: 0.9em;
+  --metadata-label-width: clamp(98px, 26%, 130px);
+  --metadata-padding: 0 0 1.4em;
+  --metadata-label-font-size: .875em;
+  --metadata-input-font-size: .9375em;
+  --metadata-label-font-weight: 700;
+  --metadata-input-font-weight: 400;
+  --metadata-property-padding: 4px 6px;
+  --metadata-gap: 0px;
+  --metadata-property-background-hover: var(--background-modifier-hover);
+  --metadata-label-text-color: var(--text-muted);
+  --footnote-size: 0.88em;
+  --footnote-line-height: 1.48;
+  --footnote-ref-color: var(--link-color);
+  --footnote-ref-background: transparent;
+  --footnote-ref-padding-x: 0.12em;
+  --footnote-divider-color: var(--background-modifier-border);
+}
+.markdown-rendered a:is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link) {
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+}
+
+:is(.markdown-preview-view, .markdown-source-view) .inline-title {
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.markdown-rendered :is(h1,h2,h3) { text-wrap: balance; }
+:is(.markdown-rendered, .markdown-source-view) table,
+.bases-table-cell, .metadata-input-number, .cm-lineNumbers {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Book details in rendered prose. Keep editable line breaks stable. */
+.markdown-rendered :is(p, figcaption) { text-wrap: pretty; }
+.markdown-rendered .footnotes ol { font-variant-numeric: tabular-nums; }
+.markdown-rendered .footnotes li::marker { color: var(--text-muted); }
+.markdown-rendered .footnotes li + li { margin-block-start: .45em; }
+.markdown-rendered .csl-entry { padding-inline-start: 1.4em; text-indent: -1.4em; }
+
+.markdown-rendered :is(h4,h5,h6) { text-wrap: balance; }
+.markdown-rendered h6 { letter-spacing: .025em; }
+.markdown-rendered :is(h1,h2,h3,h4,h5,h6) + :is(ul,ol) { margin-block-start: .45em; }
+.markdown-rendered :is(ol,ul) > li::marker { font-variant-numeric: tabular-nums; }
+
+/* Use darker ink only in prose. Keep links, code and callout titles legible. */
+@media screen {
+  .markdown-rendered :is(p,li) > strong,
+  .markdown-source-view.mod-cm6 .cm-strong:not(.cm-header,.cm-link,.cm-hmd-internal-link,.cm-inline-code) {
+    color: var(--paperback-strong);
+  }
+  .markdown-rendered :is(s,del), .markdown-source-view.mod-cm6 .cm-strikethrough {
+    color: var(--text-muted);
+    text-decoration-color: var(--text-faint);
+    text-decoration-thickness: 1px;
+  }
+  .markdown-rendered :is(.footnote-ref, sup > a[data-footnote-id]) {
+    color: var(--paperback-indigo);
+    border-radius: var(--paperback-radius-control);
+    font-variant-numeric: tabular-nums;
+  }
+  .markdown-rendered :is(.footnote-ref, sup > a[data-footnote-id]):hover {
+    background-color: var(--text-selection);
+  }
+  .markdown-rendered :is(p,li) > a.external-link:not(.tag,.is-unresolved):not(:has(img)) {
+    background-image: none;
+    padding-inline-end: 0;
+  }
+  .markdown-rendered :is(p,li) > a.external-link:not(.tag,.is-unresolved):not(:has(img))::after {
+    content: "↗" / "";
+    display: inline-block;
+    margin-inline-start: .15em;
+    font-size: .8em;
+    color: var(--text-muted);
+  }
+  .markdown-rendered mark a:is(.external-link,.internal-link) {
+    color: var(--text-normal);
+    text-decoration-color: currentColor;
+  }
+  .markdown-rendered a.internal-link.is-unresolved {
+    color: var(--paperback-vermilion);
+    text-decoration: underline dotted;
+    opacity: 1;
+  }
+}
+
+/* Hanging markers keep the text column aligned with the start of the paragraph. */
+.markdown-rendered :is(ul,ol):not(.contains-task-list) {
+  list-style-position: outside;
+}
+.markdown-rendered .footnotes li::marker {
+  font-variant-numeric: tabular-nums;
+}

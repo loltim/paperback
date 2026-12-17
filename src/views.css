@@ -1,0 +1,138 @@
+/* Keep Canvas's six numbered colours in their native order. */
+body {
+  --canvas-background: var(--background-primary);
+  --paperback-connection: color-mix(in srgb, var(--text-muted) 64%, var(--background-primary));
+  --canvas-dot-pattern: var(--color-base-35);
+  --canvas-card-label-color: var(--text-muted);
+  --canvas-controls-radius: var(--paperback-radius-control);
+  --canvas-color-1: color-mix(in srgb, var(--paperback-vermilion) 60%, var(--paperback-tab-vermilion));
+  --canvas-color-2: color-mix(in srgb, var(--paperback-persimmon) 60%, var(--paperback-tab-persimmon));
+  --canvas-color-3: color-mix(in srgb, var(--paperback-gold) 60%, var(--paperback-tab-gold));
+  --canvas-color-4: color-mix(in srgb, var(--paperback-leaf) 60%, var(--paperback-tab-leaf));
+  --canvas-color-5: color-mix(in srgb, var(--paperback-indigo) 60%, var(--paperback-tab-indigo));
+  --canvas-color-6: color-mix(in srgb, var(--paperback-violet) 60%, var(--paperback-tab-violet));
+  --graph-text: var(--text-normal);
+  --graph-node-focused: color-mix(in srgb, var(--paperback-vermilion) 78%, var(--paperback-tab-vermilion));
+  --paperback-neighbour: color-mix(in srgb, var(--text-normal) 52%, var(--paperback-cornflower));
+  --paperback-path: color-mix(in srgb, var(--paperback-neighbour) 55%, var(--background-primary));
+  --graph-node-tag: color-mix(in srgb, var(--paperback-teal) 70%, var(--text-muted));
+  --graph-node-attachment: var(--paperback-gold);
+  --graph-node-unresolved: var(--text-faint);
+  --bases-table-header-background: var(--background-primary-alt);
+  --bases-table-header-color: var(--text-normal);
+  --bases-table-header-weight: 600;
+  --bases-table-row-background-hover: var(--paperback-wash);
+  --bases-table-cell-background-selected: var(--background-modifier-active-hover);
+  --bases-table-border-color: var(--background-modifier-border);
+  --bases-cards-background: var(--background-primary);
+  --bases-cards-container-background: var(--background-primary-alt);
+  --bases-cards-radius: var(--paperback-radius-panel);
+  --bases-cards-shadow-hover: 0 0 0 1px var(--paperback-focus-ring);
+  --bases-cards-line-height: 1.55em;
+}
+.canvas-node:not(.canvas-node-group) .canvas-node-container {
+  border-radius: var(--paperback-radius-control);
+}
+.canvas-node.is-themed:not(.canvas-node-group) .canvas-node-content {
+  background-color: var(--paperback-card-paper, color-mix(in srgb, var(--canvas-color) var(--paperback-card-tint), var(--background-primary)));
+}
+
+/* The graph keeps user-defined colour groups. Emphasise the current path. */
+body {
+  --graph-controls-width: 252px;
+  --graph-node: var(--text-normal);
+  --graph-line: color-mix(in srgb, var(--text-muted) 43%, var(--background-primary));
+  --bases-table-container-border-radius: var(--paperback-radius-control);
+  --bases-table-header-background-hover: var(--background-modifier-hover);
+  --bases-table-group-background: var(--background-secondary);
+  --bases-table-summary-background: var(--background-secondary);
+  --bases-table-cell-shadow-focus: inset 0 0 0 2px var(--paperback-focus-ring);
+  --bases-table-cell-shadow-active: inset 0 0 0 2px var(--paperback-focus-ring);
+  --bases-table-cell-radius-active: var(--paperback-radius-control);
+  --bases-table-cell-radius-focus: var(--paperback-radius-control);
+  --bases-cards-shadow: 0 0 0 1px var(--background-modifier-border);
+  --bases-cards-cover-background: var(--background-secondary);
+  --bases-embed-border-radius: var(--paperback-radius-control);
+}
+body:not(.is-mobile) {
+  --bases-table-row-height: 35px;
+  --bases-table-font-size: var(--font-ui-small);
+  --bases-cards-font-size: var(--font-ui-small);
+}
+.graph-view.color-line-highlight { color: var(--paperback-path); }
+.graph-view.color-fill-highlight { color: var(--paperback-neighbour); }
+.graph-view.color-circle { color: var(--graph-node-focused); }
+body:not(.is-mobile) .graph-controls:not(.is-close) {
+  box-shadow: var(--menu-shadow);
+}
+.graph-controls .graph-control-section-header { font-weight: 600; }
+.graph-controls .graph-control-section { border-color: var(--background-modifier-border); }
+.bases-toolbar .bases-toolbar-result-count { font-variant-numeric: tabular-nums; }
+.bases-table-header-sort { color: var(--paperback-focus-ring); }
+.bases-cards-item .bases-cards-property.mod-title .bases-cards-line {
+  font-weight: 700;
+  color: var(--text-normal);
+}
+.bases-cards-item .bases-cards-label { color: var(--text-muted); }
+
+/* Preserve user group colours, connector colours and editable table hit areas. */
+.graph-controls:not(.is-close), .canvas-control-group {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--paperback-radius-panel);
+  background-color: var(--background-primary);
+}
+.canvas-node.is-selected:not(.canvas-node-group) .canvas-node-container {
+  outline: 2px solid var(--paperback-focus-ring);
+  outline-offset: 2px;
+}
+.canvas-edges .canvas-edge:not(.is-themed,.is-selected) .canvas-display-path {
+  stroke: var(--paperback-connection);
+}
+.bases-table-container {
+  --bases-table-column-border-width: 0px;
+  --bases-table-row-border-width: 1px;
+}
+.bases-toolbar .text-icon-button.is-active,
+.canvas-control-group .canvas-control-item.is-active {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-active-hover);
+  border-radius: var(--paperback-radius-control);
+}
+.bases-cards-item:focus-visible, .canvas-control-item:focus-visible {
+  outline: 2px solid var(--paperback-focus-ring);
+  outline-offset: 2px;
+}
+.workspace-leaf-content:is([data-type="bookmark"],[data-type="bookmarks"],[data-type="outgoing-link"],[data-type="backlink"],[data-type="outline"]) .tree-item-self {
+  border-radius: var(--paperback-row-radius);
+}
+.markdown-rendered :is(audio, video) { max-inline-size: 100%; }
+.markdown-embed .markdown-embed-link { border-radius: var(--paperback-radius-control); }
+.workspace-leaf-content[data-type="image"] .view-content { background-color: var(--background-primary-alt); }
+
+/* Presets get the corresponding paper. Leave user-defined colours alone. */
+@media screen and (forced-colors: none) {
+  .theme-dark .canvas-node.mod-canvas-color-1 { --paperback-card-paper: var(--paperback-paper-vermilion); }
+  .theme-dark .canvas-node.mod-canvas-color-2 { --paperback-card-paper: var(--paperback-paper-persimmon); }
+  .theme-dark .canvas-node.mod-canvas-color-3 { --paperback-card-paper: var(--paperback-paper-gold); }
+  .theme-dark .canvas-node.mod-canvas-color-4 { --paperback-card-paper: var(--paperback-paper-leaf); }
+  .theme-dark .canvas-node.mod-canvas-color-5 { --paperback-card-paper: var(--paperback-paper-indigo); }
+  .theme-dark .canvas-node.mod-canvas-color-6 { --paperback-card-paper: var(--paperback-paper-violet); }
+}
+
+/* In dense views the underline identifies the destination without a column of red. */
+@media screen {
+  .theme-dark :is(.canvas-node,.callout:not([data-callout="margin"])) {
+    --link-color: var(--paperback-surface-link);
+    --link-color-hover: var(--paperback-surface-link);
+  }
+  body :is(.metadata-property-value,.bases-view,.bases-table-container,.bases-cards-item,.canvas-node)
+    :is(.internal-link,.cm-hmd-internal-link .cm-underline):not(.is-unresolved,.tag) {
+    color: var(--text-normal);
+    text-decoration: underline var(--link-color) 1.5px;
+    text-underline-offset: .18em;
+  }
+  body :is(.metadata-property-value,.bases-view,.bases-table-container,.bases-cards-item,.canvas-node)
+    :is(.internal-link,.cm-hmd-internal-link .cm-underline):not(.is-unresolved,.tag):hover {
+    color: var(--link-color-hover);
+  }
+}

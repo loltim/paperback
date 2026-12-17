@@ -1,0 +1,209 @@
+/* Keep desktop overlays on the same sheet as the document beneath them. */
+body:not(.is-mobile) {
+  --modal-background: var(--background-primary);
+  --modal-sidebar-background: var(--background-secondary);
+  --modal-border-color: var(--color-base-35);
+  --modal-radius: var(--paperback-radius-panel);
+  --menu-shadow: 0 3px 14px rgb(28 27 24 / 12%);
+  --setting-group-heading-color: var(--text-normal);
+  --setting-group-heading-weight: 700;
+  --setting-group-heading-size: var(--font-ui-medium);
+  --setting-items-background: var(--background-primary);
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: var(--background-modifier-border);
+  --setting-items-divider-color: var(--background-modifier-border);
+  --setting-items-radius: var(--paperback-radius-panel);
+  --setting-items-padding-y: 14px;
+  --setting-items-padding-x: 16px;
+  --prompt-border-color: var(--color-base-35);
+}
+body:not(.is-mobile) :is(.menu .menu-item, .suggestion-item, .vertical-tab-nav-item,
+  .nav-files-container .tree-item-self, .search-result-file-title) {
+  border-radius: var(--paperback-row-radius);
+}
+body:not(.is-mobile) .menu .menu-item {
+  line-height: 1.45;
+  padding: 6px 10px;
+  gap: 8px;
+}
+body:not(.is-mobile) .menu .menu-item:not(.is-disabled,.is-warning):is(:hover,.selected) .menu-item-icon {
+  color: var(--text-normal);
+}
+body:not(.is-mobile) .prompt .prompt-results { padding: var(--paperback-inset); }
+body:not(.is-mobile) .prompt .suggestion-item {
+  padding: 8px 10px;
+}
+.prompt .suggestion-note-path, .prompt .suggestion-item .suggestion-aux {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+.prompt .prompt-instructions {
+  background-color: var(--background-secondary);
+  border-block-start: 1px solid var(--background-modifier-border);
+}
+body:not(.is-mobile) .vertical-tab-nav-item.is-active {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-active-hover);
+}
+body:not(.is-mobile) .setting-item-description { line-height: 1.45; }
+body:not(.is-mobile) .search-result-file-title {
+  font-weight: 600;
+  color: var(--text-normal);
+}
+.search-result-file-matches {
+  border-radius: var(--paperback-radius-control);
+  line-height: 1.5;
+}
+body:not(.is-mobile) .popover.hover-popover {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-shadow);
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) :is(.menu .menu-item, .suggestion-item, .vertical-tab-nav-item):hover:not(
+    .is-disabled, .is-label, .is-warning, .is-active, .is-selected, .selected
+  ) {
+    background-color: var(--background-modifier-hover);
+    border-radius: var(--paperback-row-radius);
+  }
+}
+
+body {
+  --tooltip-background: var(--background-primary);
+  --tooltip-color: var(--text-normal);
+  --tooltip-radius: var(--paperback-radius-control);
+  --modal-shadow: 0 8px 28px rgb(18 22 29 / 16%);
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--text-normal) 21%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--text-normal) 38%, transparent);
+  --toggle-thumb-radius: 50%;
+}
+:is(.tooltip,.notice,.setting-item-description,.suggestion-note-path) {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.notice { border-radius: var(--paperback-radius-panel); }
+body:not(.is-mobile) :is(.dropdown,select.dropdown) { border-radius: var(--input-radius); }
+body:not(.is-mobile) .menu-item.is-disabled { cursor: default; }
+.nav-files-container .tree-item-self.is-being-dragged-over {
+  outline: 2px dashed var(--paperback-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Remove ambiguity between pointer hover, keyboard selection and the open file. */
+body {
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-selected: var(--background-modifier-active-hover);
+  --text-highlight-bg-active: var(--highlight-background-orange);
+  --search-match-color: var(--text-normal);
+  --search-match-background: var(--highlight-background-yellow);
+  --search-match-background-active: var(--highlight-background-orange);
+}
+.nav-files-container .nav-file-title.is-active {
+  background-color: var(--background-modifier-active-hover);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+.nav-files-container .tree-item-self.is-selected:not(:focus-visible) {
+  box-shadow: inset var(--paperback-edge, 3px) 0 var(--paperback-indigo);
+}
+.search-result-file-matched-text, .cm-searchMatch {
+  border-radius: var(--paperback-radius-control);
+  background-color: var(--highlight-background-yellow);
+  color: var(--text-normal);
+}
+.search-result-file-match.is-selected .search-result-file-matched-text,
+.cm-searchMatch.cm-searchMatch-selected {
+  background-color: var(--highlight-background-orange);
+  text-decoration: underline;
+}
+body:not(.is-mobile) .menu-item.is-warning:not(.is-disabled) {
+  color: var(--paperback-vermilion);
+}
+body:not(.is-mobile) :is(.menu-item,.suggestion-item,.vertical-tab-nav-item):active:not(.is-disabled,.is-label,.is-warning) {
+  background-color: var(--text-selection);
+}
+body:not(.is-mobile) .setting-item:not(.setting-item-heading) {
+  border-color: var(--background-modifier-border);
+}
+body:not(.is-mobile) .setting-item-control :is(input[type=text],select,textarea):focus-visible {
+  outline: 2px solid var(--paperback-focus-ring);
+  outline-offset: 2px;
+}
+body :is(.suggestion-hotkey,.menu-item .menu-item-shortcut):not(:empty) {
+  padding: 1px 5px;
+  font-size: var(--font-ui-smaller);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+  color: var(--text-muted);
+  border-radius: var(--input-radius);
+  background-color: var(--background-primary-alt);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep hit targets and scroll containers intact. Inset the list as a whole. */
+body:not(.is-mobile) :is(.nav-files-container,.search-results-container,.backlink-pane) {
+  padding-inline: var(--paperback-inset);
+}
+body:not(.is-mobile) :is(.suggestion-container,.vertical-tab-nav-items) {
+  padding-inline: var(--paperback-inset);
+}
+body:not(.is-mobile) :is(.search-result-file-match,.clickable-icon,.nav-action-button) {
+  border-radius: var(--paperback-row-radius);
+}
+body:not(.is-mobile) .menu-separator {
+  margin: 5px var(--paperback-inset);
+  border-color: var(--background-modifier-border);
+}
+body:not(.is-mobile) :is(.menu-item-icon,.nav-action-button,.view-action) {
+  --icon-size: 16px;
+  --icon-stroke: 1.75px;
+}
+body:not(.is-mobile) .dropdown { --dropdown-background: var(--background-primary-alt); }
+body:not(.is-mobile) .checkbox-container.is-enabled {
+  background-color: var(--interactive-accent);
+}
+body:not(.is-mobile) .checkbox-container.is-enabled:active {
+  background-color: var(--interactive-accent-hover);
+}
+body:not(.is-mobile) .vertical-tab-nav-item.is-active { position: relative; }
+body:not(.is-mobile) :is(.vertical-tab-nav-item.is-active,.prompt .suggestion-item.is-selected)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1px;
+  inset-block: 5px;
+  width: 3px;
+  border-radius: var(--paperback-radius-detail);
+  background-color: var(--paperback-indigo);
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body:not(.is-mobile) :is(.menu-item,.tree-item-self,.vertical-tab-nav-item,.suggestion-item,
+      .clickable-icon,.multi-select-pill,.workspace-tab-header-inner,.tag,.nav-action-button):hover:not(:active) {
+    transition: background-color 110ms ease-out, color 110ms ease-out;
+  }
+
+}
+body:not(.is-mobile) :is(.nav-files-container,.prompt-results,.markdown-preview-view)::-webkit-scrollbar-thumb {
+  border-radius: var(--scrollbar-radius);
+}
+body:not(.is-mobile) .modal { box-shadow: var(--modal-shadow); }
+
+/* Small paper labels for ribbon actions, with the same edge as floating menus. */
+body:not(.is-mobile) .tooltip {
+  background-color: var(--tooltip-background);
+  color: var(--tooltip-color);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--tooltip-radius);
+  box-shadow: var(--menu-shadow);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.35;
+  padding: 4px 8px;
+}
+body:not(.is-mobile) .tooltip .tooltip-arrow { display: none; }
+@media (hover: hover) {
+  body:not(.is-mobile) .workspace-ribbon .clickable-icon:hover {
+    color: var(--text-normal);
+    background-color: var(--background-modifier-hover);
+    border-radius: var(--paperback-row-radius);
+  }
+}

@@ -1,0 +1,52 @@
+body.paperback-compact:not(.is-mobile) {
+  --nav-item-padding: 2px 8px 2px 24px;
+  --nav-item-parent-padding: var(--nav-item-padding);
+  --bases-table-row-height: 30px;
+  --setting-items-padding-y: 10px;
+}
+body.paperback-comfortable:not(.is-mobile) {
+  --nav-item-padding: 7px 10px 7px 24px;
+  --nav-item-parent-padding: var(--nav-item-padding);
+  --bases-table-row-height: 40px;
+  --setting-items-padding-y: 18px;
+}
+body.paperback-narrow { --paperback-measure: 60ch; }
+body.paperback-broad { --paperback-measure: 84ch; }
+
+/* Classes on the note itself take precedence over workspace preferences. */
+body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-wide, .folio-wide) { --paperback-measure: 96ch; }
+body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-literature, .folio-literature) {
+  --paperback-measure: 80ch;
+  --metadata-padding: 0.25em 0 0.55em;
+  --footnote-size: 0.9em;
+}
+body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-essay, .paperback-manuscript, .folio-essay, .folio-manuscript) {
+  --paperback-measure: 64ch;
+  --line-height-normal: 1.75;
+  --p-spacing: 1.15em;
+}
+body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-manuscript, .folio-manuscript) {
+  --paperback-measure: 58ch;
+  --line-height-normal: 1.85;
+}
+body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-journal, .folio-journal) {
+  --paperback-measure: 68ch;
+  --line-height-normal: 1.7;
+  --h2-size: 1.2em;
+}
+body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-essay, .paperback-wide, .paperback-literature, .paperback-manuscript, .paperback-journal, .folio-essay, .folio-wide, .folio-literature, .folio-manuscript, .folio-journal) {
+  --file-line-width: var(--paperback-measure);
+}
+
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+  body.paperback-focus:not(.is-mobile):has(.markdown-source-view .cm-focused)
+    :is(.workspace-ribbon, .workspace-tab-header:not(.is-active), .view-header):not(:hover, :focus-within) {
+    /* Keep muted tab labels legible while typing. */
+    opacity: 0.9;
+  }
+  body.paperback-focus:not(.is-mobile):has(.markdown-source-view .cm-focused)
+    .workspace-split.mod-sidedock:not(:hover, :focus-within) {
+    --nav-item-color: var(--text-muted);
+    --paperback-strength: 28%;
+  }
+}

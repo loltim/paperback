@@ -1,0 +1,138 @@
+/* Shared geometry for the editor, native controls and overlays. */
+body {
+  --caret-color: var(--text-normal);
+  --paperback-inset: 6px;
+  --paperback-radius-detail: 2px;
+  --paperback-radius-control: 4px;
+  --paperback-radius-panel: 8px;
+  --paperback-row-radius: var(--paperback-radius-control);
+  --input-radius: var(--paperback-radius-control);
+  --button-radius: var(--paperback-radius-control);
+  --prompt-radius: var(--paperback-radius-panel);
+}
+body:not(.is-mobile) {
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  --ribbon-background: var(--background-secondary);
+  --tab-container-background: var(--background-secondary);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-background-hover: var(--background-modifier-hover);
+  --tab-radius: var(--paperback-radius-control);
+  --tab-curve: 0px;
+  --tab-outline-width: 0px;
+  --tab-background-active: transparent;
+  --nav-item-radius: var(--paperback-row-radius);
+  --nav-item-padding: 4px 8px 4px 24px;
+  --nav-item-background-active: var(--background-modifier-active-hover);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-size: var(--font-ui-small);
+  --divider-color: var(--background-modifier-border);
+}
+
+/* Keep controls and drag targets intact. Only frame the inner label. */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked)
+  .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--background-primary);
+  border-radius: var(--tab-radius);
+  position: relative;
+  --paperback-tab-line: color-mix(in srgb, var(--paperback-cornflower) 50%, transparent);
+  outline: 1px solid var(--background-modifier-border);
+  outline-offset: -1px;
+}
+
+body:not(.is-mobile) .mod-root .view-header-title-container {
+  justify-content: flex-start;
+  min-inline-size: 0;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+body:not(.is-mobile) {
+  --menu-background: var(--background-primary);
+  --menu-border-color: var(--background-modifier-border);
+  --menu-radius: var(--paperback-radius-panel);
+  --menu-padding: var(--paperback-inset);
+  --prompt-border-color: var(--background-modifier-border);
+  --prompt-background: var(--background-primary);
+  --prompt-input-height: 46px;
+  --suggestion-background: var(--background-primary);
+  --search-input-radius: var(--paperback-radius-control);
+  --search-result-background: var(--background-primary);
+  --indentation-guide-color: var(--background-modifier-border);
+  --indentation-guide-color-active: var(--paperback-rule);
+  --background-modifier-border-focus: var(--paperback-focus-ring);
+}
+body:not(.is-mobile) :is(.prompt, .menu, .suggestion-container)
+  :is(.suggestion-item.is-selected, .menu-item.selected:not(.is-disabled)) {
+  background-color: var(--background-modifier-active-hover);
+  border-radius: var(--paperback-row-radius);
+}
+body:not(.is-mobile) .prompt .suggestion-item.is-selected {
+  position: relative;
+}
+body:not(.is-mobile) :is(.clickable-icon, .tree-item-self, .workspace-tab-header):focus-visible {
+  outline: 2px solid var(--paperback-focus-ring);
+  outline-offset: -2px;
+}
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs.mod-active:not(.mod-stacked)
+  .workspace-tab-header.is-active .workspace-tab-header-inner {
+  --paperback-tab-line: var(--paperback-cornflower);
+  outline-color: color-mix(in srgb, var(--text-normal) 20%, var(--background-primary));
+}
+.search-result-file-matched-text {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.markdown-source-view.mod-cm6 .cm-formatting:not(.cm-formatting-list) {
+  color: var(--text-muted);
+}
+/* Do not change CodeMirror line geometry or cover its selection layer. */
+body.paperback-line-mark .markdown-source-view.mod-cm6 .cm-focused .cm-line.cm-active {
+  box-shadow: -9px 0 0 -7px var(--paperback-ink);
+}
+
+/* Keep the close and pin targets in the tab when the title is truncated. */
+.workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner-title {
+  min-inline-size: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.workspace-tab-header :is(.workspace-tab-header-inner-close-button,.workspace-tab-header-status-icon) {
+  flex-shrink: 0;
+}
+body:dir(rtl) { --paperback-edge: -3px; }
+body.paperback-line-mark .markdown-source-view.mod-cm6 .cm-focused .cm-line.cm-active:dir(rtl) {
+  box-shadow: 9px 0 0 -7px var(--paperback-ink);
+}
+
+/* Inset the line, keeping the entire tab available for dragging and closing. */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked)
+  .workspace-tab-header.is-active .workspace-tab-header-inner::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline: var(--paperback-inset);
+  bottom: 1px;
+  height: 2px;
+  background-color: var(--paperback-tab-line);
+  border-radius: var(--paperback-radius-detail);
+}
+.view-header-title { color: var(--text-normal); }
+.view-header-breadcrumb-separator { color: var(--text-faint); }
+body:not(.is-mobile) .workspace-tab-header:not(.is-active,:hover,:focus-within) {
+  --icon-color: var(--text-muted);
+}
+body:not(.is-mobile) .nav-folder-title:not(:hover,:focus-within) .collapse-icon {
+  color: var(--text-muted);
+}
+.nav-folder-title:is(:hover,:focus-within) .collapse-icon { color: var(--text-normal); }
+.nav-files-container .nav-folder-children:has(> .nav-file > .nav-file-title.is-active) {
+  --nav-indentation-guide-color: var(--paperback-rule);
+}
+body {
+  --divider-color-hover: var(--paperback-indigo);
+  --scrollbar-radius: var(--paperback-radius-control);
+
+}
