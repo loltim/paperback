@@ -1,4 +1,7 @@
-# Paperback
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/header-dark.png">
+  <img src="images/header-light.png" alt="Paperback — Ink and paper for Obsidian" width="100%">
+</picture>
 
 Paperback is a reading and writing theme for Obsidian inspired by Midori notebooks, Pilot blue-black ink and Zebra Mildliners.
 
