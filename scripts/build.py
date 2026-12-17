@@ -11,7 +11,7 @@ manifest = root / 'manifest.json'
 version = json.loads(manifest.read_text())['version']
 modules = ['settings', 'palette', 'editor', 'type', 'blocks', 'research', 'workspace', 'interface', 'folders', 'views', 'stationery', 'plugins', 'annotations', 'options', 'paper', 'mobile', 'accessibility', 'print']
 parts = [(root / 'src' / f'{name}.css').read_text() for name in modules]
-for name in ('folders', 'annotations', 'plugins'):
+for name in ('folders', 'annotations'):
     i = modules.index(name)
     parts[i] = flatten(parts[i])
 

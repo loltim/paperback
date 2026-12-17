@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- Remove the obsolete modes field from the theme manifest. Both palettes remain available.
+- Group Calendar rules and keep standard controls where compact styling is unsupported.
+- Keep the native pin when the browser cannot draw the optional ribbon.
+
 ## 1.0.1
 
 - Updated the theme credits to loltim and Codex. No visual changes.

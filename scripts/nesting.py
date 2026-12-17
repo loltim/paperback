@@ -1,6 +1,6 @@
 """Expand Paperback's nested rules for WebViews without native CSS nesting.
 
-Only the three modules listed in build.py use this subset. Declarations must
+Only the modules listed in build.py use this subset. Declarations must
 precede nested rules. Quoted SVG data and comments are opaque to the parser.
 """
 import re

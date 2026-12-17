@@ -1,7 +1,6 @@
 {
   "name": "Paperback",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.6.0",
-  "author": "loltim and Codex",
-  "modes": ["light", "dark"]
+  "author": "loltim and Codex"
 }

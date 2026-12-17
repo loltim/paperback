@@ -14,11 +14,13 @@ body:is(.theme-light, .theme-dark) {
 
 /* Keep the native hit area, tooltip and focus. Reveal the pin on interaction. */
 @media screen and (forced-colors: none) {
-  body.paperback-ribbon:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked)
-    .workspace-tab-header-status-icon.mod-pinned:not(:hover, :focus-within) svg {
-    color: var(--paperback-ink);
-    background: currentColor;
-    clip-path: polygon(20% 0, 80% 0, 80% 100%, 50% 77%, 20% 100%);
+  @supports (clip-path: polygon(0 0, 100% 0, 50% 100%)) {
+    body.paperback-ribbon:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked)
+      .workspace-tab-header-status-icon.mod-pinned:not(:hover, :focus-within) svg {
+      color: var(--paperback-ink);
+      background: currentColor;
+      clip-path: polygon(20% 0, 80% 0, 80% 100%, 50% 77%, 20% 100%);
+    }
   }
 }
 
