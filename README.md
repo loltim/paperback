@@ -15,6 +15,36 @@ I was also inspired by [AnuPpuccin](https://github.com/AnubisNekhet/AnuPpuccin)â
 
 ![Weekly plan in Obsidian with soft chalk lettering on Pencil Charcoal](images/pencil-charcoal.png)
 
+## Colours
+
+The eight swatches in the header match the folder tabs in both modes. The ink colours change with the page.
+
+<details>
+<summary>Show colour names and hex codes</summary>
+
+| Role | Natural White | Pencil Charcoal |
+|---|---|---|
+| Page | `#fcfbfa` | `#333436` |
+| Sidebar | `#f4f2ef` | `#3d3e40` |
+| Divider | `#e2dfdb` | `#525456` |
+| Text | `#193b60` | `#eceae5` |
+| Muted text | `#535e6b` | `#babcc0` |
+
+| Pigment | Natural White ink | Pencil Charcoal ink | Folder tab |
+|---|---|---|---|
+| Vermilion | `#be362c` | `#ff9985` | `#f09290` |
+| Persimmon | `#b24706` | `#ffb071` | `#f5b17d` |
+| Gold | `#866300` | `#f5ce62` | `#e9da79` |
+| Leaf | `#2d723c` | `#a4da8c` | `#b5d68a` |
+| Teal | `#00716d` | `#6bd8c4` | `#87d5bb` |
+| Indigo | `#2c59a6` | `#98bdff` | `#89bfdf` |
+| Violet | `#7747ac` | `#cdaafa` | `#b6a5e1` |
+| Rose | `#b03969` | `#f69dbd` | `#e5a1c5` |
+
+Cornflower `#8baef1` tints selections and tags. Butter `#f6db7d` is the default highlighter. Both are applied with transparency.
+
+</details>
+
 ## Install
 
 1. Download `theme.css` and `manifest.json` from the latest release or the root of this repository.
