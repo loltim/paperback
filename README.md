@@ -20,28 +20,28 @@ I was also inspired by [AnuPpuccin](https://github.com/AnubisNekhet/AnuPpuccin)�
 The eight swatches in the header match the folder tabs in both modes. The ink colours change with the page.
 
 <details>
-<summary>Show colour names and hex codes</summary>
+<summary>Show swatches and hex codes</summary>
 
 | Role | Natural White | Pencil Charcoal |
 |---|---|---|
-| Page | `#fcfbfa` | `#333436` |
-| Sidebar | `#f4f2ef` | `#3d3e40` |
-| Divider | `#e2dfdb` | `#525456` |
-| Text | `#193b60` | `#eceae5` |
-| Muted text | `#535e6b` | `#babcc0` |
+| Page | ![](images/swatches/fcfbfa.svg) `#fcfbfa` | ![](images/swatches/333436.svg) `#333436` |
+| Sidebar | ![](images/swatches/f4f2ef.svg) `#f4f2ef` | ![](images/swatches/3d3e40.svg) `#3d3e40` |
+| Divider | ![](images/swatches/e2dfdb.svg) `#e2dfdb` | ![](images/swatches/525456.svg) `#525456` |
+| Text | ![](images/swatches/193b60.svg) `#193b60` | ![](images/swatches/eceae5.svg) `#eceae5` |
+| Muted text | ![](images/swatches/535e6b.svg) `#535e6b` | ![](images/swatches/babcc0.svg) `#babcc0` |
 
 | Pigment | Natural White ink | Pencil Charcoal ink | Folder tab |
 |---|---|---|---|
-| Vermilion | `#be362c` | `#ff9985` | `#f09290` |
-| Persimmon | `#b24706` | `#ffb071` | `#f5b17d` |
-| Gold | `#866300` | `#f5ce62` | `#e9da79` |
-| Leaf | `#2d723c` | `#a4da8c` | `#b5d68a` |
-| Teal | `#00716d` | `#6bd8c4` | `#87d5bb` |
-| Indigo | `#2c59a6` | `#98bdff` | `#89bfdf` |
-| Violet | `#7747ac` | `#cdaafa` | `#b6a5e1` |
-| Rose | `#b03969` | `#f69dbd` | `#e5a1c5` |
+| Vermilion | ![](images/swatches/be362c.svg) `#be362c` | ![](images/swatches/ff9985.svg) `#ff9985` | ![](images/swatches/f09290.svg) `#f09290` |
+| Persimmon | ![](images/swatches/b24706.svg) `#b24706` | ![](images/swatches/ffb071.svg) `#ffb071` | ![](images/swatches/f5b17d.svg) `#f5b17d` |
+| Gold | ![](images/swatches/866300.svg) `#866300` | ![](images/swatches/f5ce62.svg) `#f5ce62` | ![](images/swatches/e9da79.svg) `#e9da79` |
+| Leaf | ![](images/swatches/2d723c.svg) `#2d723c` | ![](images/swatches/a4da8c.svg) `#a4da8c` | ![](images/swatches/b5d68a.svg) `#b5d68a` |
+| Teal | ![](images/swatches/00716d.svg) `#00716d` | ![](images/swatches/6bd8c4.svg) `#6bd8c4` | ![](images/swatches/87d5bb.svg) `#87d5bb` |
+| Indigo | ![](images/swatches/2c59a6.svg) `#2c59a6` | ![](images/swatches/98bdff.svg) `#98bdff` | ![](images/swatches/89bfdf.svg) `#89bfdf` |
+| Violet | ![](images/swatches/7747ac.svg) `#7747ac` | ![](images/swatches/cdaafa.svg) `#cdaafa` | ![](images/swatches/b6a5e1.svg) `#b6a5e1` |
+| Rose | ![](images/swatches/b03969.svg) `#b03969` | ![](images/swatches/f69dbd.svg) `#f69dbd` | ![](images/swatches/e5a1c5.svg) `#e5a1c5` |
 
-Cornflower `#8baef1` tints selections and tags. Butter `#f6db7d` is the default highlighter. Both are applied with transparency.
+Cornflower ![](images/swatches/8baef1.svg) `#8baef1` tints selections and tags. Butter ![](images/swatches/f6db7d.svg) `#f6db7d` is the default highlighter. Both are applied with transparency.
 
 </details>
 
