@@ -1,9 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/header-dark.png">
-  <img src="images/header-light.png" alt="Paperback — Ink and paper for Obsidian" width="100%">
+  <img src="images/header-light.png" alt="Paperback — A stationery-inspired theme for Obsidian" width="100%">
 </picture>
 
-Paperback is a reading and writing theme for Obsidian inspired by Midori notebooks, Pilot blue-black ink and Zebra Mildliners.
+I made Paperback for my own vault because I wanted to bring the feel of Japanese stationery to Obsidian. I drew on the warm white of Midori paper, the blue-black of Pilot ink and the colours of Zebra Mildliners.
+
+I was also inspired by [AnuPpuccin](https://github.com/AnubisNekhet/AnuPpuccin)’s rainbow folders and [Flexoki](https://stephango.com/flexoki)’s approach to colour.
 
 ## Natural White
 
