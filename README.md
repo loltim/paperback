@@ -47,9 +47,19 @@ Cornflower ![](images/swatches/8baef1.svg) `#8baef1` tints selections and tags.
 
 ## Install
 
+1. In Obsidian, open **Settings → Appearance → Themes → Manage**.
+2. Search for **Paperback** and select **Install and use**.
+
+[View Paperback in the Obsidian theme directory](https://community.obsidian.md/themes/paperback)
+
+<details>
+<summary>Manual installation</summary>
+
 1. Download `theme.css` and `manifest.json` from the latest release or the root of this repository.
 2. Put both files in `.obsidian/themes/Paperback/` inside your vault.
 3. Reopen Obsidian and select **Paperback** in **Settings → Appearance → Themes**.
+
+</details>
 
 [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) is optional. Paperback also supports Atkinson Hyperlegible Next and falls back to your system font.
 
